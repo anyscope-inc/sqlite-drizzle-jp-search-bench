@@ -1,0 +1,26 @@
+{
+  "name": "sqlite-drizzle-jp-search-bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible benchmark for Japanese full-text search and filtering with SQLite (@libsql/client & better-sqlite3) and Drizzle ORM across 1k, 10k, and 100k rows.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "bench:smoke": "tsx src/run-bench.ts --sizes=1000 --runs=5 --no-save",
+    "bench:quick": "tsx src/run-bench.ts --sizes=1000,10000 --runs=10",
+    "bench": "tsx src/run-bench.ts",
+    "ci": "npm run typecheck && npm test && npm run bench:smoke"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "better-sqlite3": "^11.8.1",
+    "drizzle-orm": "^0.38.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
